@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kelvarion/quote-calculator",
+	"title": "Instant Quote Calculator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "A ballpark price calculator for roofing and painting jobs.",
+	"keywords": [ "quote", "estimate", "contractor" ],
+	"textdomain": "kelvarion-contractor-quote-block-lite",
+	"attributes": {
+		"trade": { "type": "string", "default": "roofing" },
+		"title": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "kqblite-quote-editor",
+	"style": "kqblite-quote"
+}
