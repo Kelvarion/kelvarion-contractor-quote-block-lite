@@ -15,7 +15,7 @@ A free WordPress plugin by [Kelvarion Works](https://kelvarionworks.com/plugins/
 
 Use the release ZIP, not GitHub's "Download ZIP" button: that archive has the wrong folder name and WordPress would install it as a different plugin.
 
-**To update:** download the newer release ZIP and upload it the same way. WordPress asks whether to replace the installed version: choose **Replace current with uploaded**. Your settings are kept. This plugin does not update itself, so watch this repository's Releases page, or <https://kelvarionworks.com/plugins/free-wordpress-plugins-for-contractors/>.
+**To update:** download the newer release ZIP and upload it the same way. WordPress asks whether to replace the installed version: choose **Replace current with uploaded**. Your settings are kept. This plugin does not update itself, so watch this repository's Releases page, or <https://kelvarionworks.com/plugins/>.
 
 Needs WordPress 6.0 or newer and PHP 7.4 or newer. The plugin makes no external requests and collects nothing.
 
