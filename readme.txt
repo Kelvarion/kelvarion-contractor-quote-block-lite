@@ -1,10 +1,10 @@
 === Kelvarion Contractor Quote Block Lite ===
-Contributors: kelvarionworks
+Contributors: kelvarion
 Tags: quote calculator, estimate, roofing, painting, contractor
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Let visitors see a ballpark price for a roofing or painting job, worked out from
 Visitors pick a service, enter a size and see a price range straight away.
 
 * Starter templates for roofing and painting.
-* Your own services, units, prices, starting and largest quantities and minimum job fee, up to 6 services per trade.
+* Your own services, units, prices, starting and largest quantities and minimum job fee, up to 12 services per trade.
 * "Instant Quote Calculator" block and `[kelvarion_quote]` shortcode.
 * Dot or comma decimal separator and any currency symbol.
 * Your phone number as a tap-to-call link under the estimate.
@@ -68,6 +68,9 @@ Its settings are removed.
 2. Prices and the "Show to visitors" switch under Settings.
 
 == Changelog ==
+
+= 1.0.1 =
+* Up to 12 services per trade (was 6), the same as the paid plugin. There are no per-page or per-trade usage limits.
 
 = 1.0.0 =
 * First release.

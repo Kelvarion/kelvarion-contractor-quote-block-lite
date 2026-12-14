@@ -10,17 +10,19 @@ A free WordPress plugin by [Kelvarion Works](https://kelvarionworks.com/plugins/
 
 ## Install
 
-1. Download `kelvarion-contractor-quote-block-lite-v1.0.0.zip` from this repository's **Releases** page.
+1. Download `kelvarion-contractor-quote-block-lite-v1.0.1.zip` from this repository's **Releases** page.
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose that ZIP and click **Install Now**, then **Activate**.
 
 Use the release ZIP, not GitHub's "Download ZIP" button: that archive has the wrong folder name and WordPress would install it as a different plugin.
+
+**To update:** download the newer release ZIP and upload it the same way. WordPress asks whether to replace the installed version: choose **Replace current with uploaded**. Your settings are kept. This plugin does not update itself, so watch this repository's Releases page, or <https://kelvarionworks.com/plugins/free-wordpress-plugins-for-contractors/>.
 
 Needs WordPress 6.0 or newer and PHP 7.4 or newer. The plugin makes no external requests and collects nothing.
 
 Visitors pick a service, enter a size and see a price range straight away.
 
 * Starter templates for roofing and painting.
-* Your own services, units, prices, starting and largest quantities and minimum job fee, up to 6 services per trade.
+* Your own services, units, prices, starting and largest quantities and minimum job fee, up to 12 services per trade.
 * "Instant Quote Calculator" block and `[kelvarion_quote]` shortcode.
 * Dot or comma decimal separator and any currency symbol.
 * Your phone number as a tap-to-call link under the estimate.
@@ -67,8 +69,19 @@ Its settings are removed.
 
 ## Changelog
 
+### 1.0.1
+* Up to 12 services per trade (was 6), the same as the paid plugin. There are no per-page or per-trade usage limits.
+
 ### 1.0.0
 * First release.
+
+## How light is it?
+
+* On a page with a calculator it loads **5.7 KB of CSS and JavaScript (2.2 KB gzipped)** in 2 requests. On every other page it loads nothing. No jQuery.
+* For comparison, on a page with one calculator: Calculated Fields Form 5.6.1.0 (default form) loaded 762.1 KB raw (210.0 KB gzipped) in 18 requests, and Cost Calculator Builder 4.0.21 (a sample calculator) loaded 2,225 KB raw (546.9 KB gzipped) in 47 requests. Cost Calculator Builder also loaded jQuery (104.4 KB raw, 36.0 KB gzipped) on pages with no calculator.
+* No admin notices, banners or upgrade nags: the plugin registers no `admin_notices` hook, and a test checks it.
+
+Those two plugins are form and calculator builders that do far more than this one (many field types, PDFs, payments), and Calculated Fields Form is also sold one-time. This plugin only does trade price ranges. Measured on one test site, so treat the numbers as a comparison, not a guarantee for your host.
 
 ## More
 
