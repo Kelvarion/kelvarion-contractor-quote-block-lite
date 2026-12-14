@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class KQBLite_Settings {
 
-	const MAX_SERVICES = 6;
+	const MAX_SERVICES = 12;
 
 	/** The estimate is shown as a range this many percent either side. */
 	const SPREAD = 10;
