@@ -1,0 +1,295 @@
+# Copyright (C) 2026 Kelvarion Works
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: Kelvarion Contractor Quote Block Lite 1.0.4\n"
+"Report-Msgid-Bugs-To: kelvariondev@gmail.com\n"
+"X-Domain: kelvarion-contractor-quote-block-lite\n"
+
+#. Plugin Name of the plugin
+#: kelvarion-contractor-quote-block-lite.php:3
+msgid "Kelvarion Contractor Quote Block Lite"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: kelvarion-contractor-quote-block-lite.php:4
+msgid "https://kelvarionworks.com/plugins/"
+msgstr ""
+
+#. Description of the plugin
+#: kelvarion-contractor-quote-block-lite.php:5
+msgid "A ballpark price calculator for roofing and painting jobs, as a block or shortcode, using your own prices."
+msgstr ""
+
+#. Author of the plugin
+#: kelvarion-contractor-quote-block-lite.php:9
+msgid "Kelvarion Works"
+msgstr ""
+
+#. Author URI of the plugin
+#: kelvarion-contractor-quote-block-lite.php:10
+msgid "https://kelvarionworks.com/"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:38
+#: includes/class-kqblite-admin.php:39
+msgid "Quote Calculator Lite"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:84
+msgid "Settings"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:115
+msgid "You do not have permission to open this page."
+msgstr ""
+
+#: includes/class-kqblite-admin.php:127
+msgid "The Pro estimator is active, so this Lite plugin adds nothing to your site. You can deactivate Lite."
+msgstr ""
+
+#: includes/class-kqblite-admin.php:129
+msgid "Visitors cannot see any calculator yet."
+msgstr ""
+
+#: includes/class-kqblite-admin.php:129
+msgid "The starting prices are samples, not market rates. Enter your own, tick “Show to visitors” for the trade you offer, then save."
+msgstr ""
+
+#: includes/class-kqblite-admin.php:132
+msgid "Add the “Instant Quote Calculator” block, or use a shortcode:"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:140
+msgid "Currency symbol"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:144
+msgid "Decimal separator"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:147
+msgid "Dot: 1,234.50"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:148
+msgid "Comma: 1.234,50"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:153
+msgid "Phone shown under the calculator"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:157
+msgid "Disclaimer"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:165
+msgid "Show to visitors"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:165
+msgid "(these are my own prices)"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:167
+msgid "Minimum job fee"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:175
+#: includes/class-kqblite-admin.php:188
+#: includes/class-kqblite-renderer.php:224
+msgid "Service"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:176
+#: includes/class-kqblite-admin.php:190
+msgid "Unit"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:177
+#: includes/class-kqblite-admin.php:192
+msgid "Price per unit"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:178
+#: includes/class-kqblite-admin.php:193
+msgid "Starting quantity"
+msgstr ""
+
+#: includes/class-kqblite-admin.php:179
+#: includes/class-kqblite-admin.php:194
+msgid "Largest quantity"
+msgstr ""
+
+#. translators: %d: percentage.
+#: includes/class-kqblite-admin.php:210
+#, php-format
+msgid "Visitors see a range of %d%% either side of quantity × price. Clear a service name to delete the row."
+msgstr ""
+
+#: includes/class-kqblite-admin.php:217
+msgid "Need a quote request form, urgency pricing or more trades? Those are in the paid Pro plugin."
+msgstr ""
+
+#: includes/class-kqblite-admin.php:218
+msgid "About the Pro estimator (opens kelvarionworks.com)"
+msgstr ""
+
+#. translators: %s: the trade as written in the shortcode.
+#: includes/class-kqblite-renderer.php:153
+#, php-format
+msgid "Visitors see nothing here: there is no trade called “%s”. Use roofing or painting."
+msgstr ""
+
+#. translators: %s: trade name.
+#: includes/class-kqblite-renderer.php:183
+#, php-format
+msgid "Instant %s Estimate"
+msgstr ""
+
+#: includes/class-kqblite-renderer.php:203
+msgid "Enter a quantity above zero, for example 1500."
+msgstr ""
+
+#: includes/class-kqblite-renderer.php:204
+msgid "That is larger than we price online. Contact us for a custom quote."
+msgstr ""
+
+#. translators: %s: trade name.
+#: includes/class-kqblite-renderer.php:219
+#, php-format
+msgid "Visitors cannot see this yet. Enter your prices and tick “Show to visitors” for %s under Settings → Quote Calculator Lite."
+msgstr ""
+
+#: includes/class-kqblite-renderer.php:230
+msgid "Quantity"
+msgstr ""
+
+#: includes/class-kqblite-renderer.php:234
+msgid "Estimated price range"
+msgstr ""
+
+#: includes/class-kqblite-renderer.php:240
+msgid "Turn on JavaScript to adjust this estimate, or contact us directly."
+msgstr ""
+
+#: includes/class-kqblite-renderer.php:243
+msgid "Prefer to talk?"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:30
+msgid "Roofing"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:34
+msgid "Asphalt shingle replacement"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:34
+#: includes/class-kqblite-settings.php:35
+#: includes/class-kqblite-settings.php:36
+#: includes/class-kqblite-settings.php:37
+#: includes/class-kqblite-settings.php:46
+#: includes/class-kqblite-settings.php:48
+msgid "sq ft"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:35
+msgid "Metal roof installation"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:36
+msgid "Flat roof (TPO)"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:37
+msgid "Roof repair"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:41
+msgid "Painting"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:45
+msgid "Interior walls"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:45
+msgid "sq ft of floor area"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:46
+msgid "Exterior painting"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:47
+msgid "Cabinet refinishing"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:47
+msgid "door or drawer"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:48
+msgid "Deck staining"
+msgstr ""
+
+#: includes/class-kqblite-settings.php:84
+msgid "Ballpark estimate only, not a binding quote. The final price is confirmed after an on-site review."
+msgstr ""
+
+#. translators: %s: trade name.
+#: includes/class-kqblite-settings.php:229
+#, php-format
+msgid "%s: the minimum job fee was not a number, so the earlier fee was kept. Enter a number, for example 450, or 0 for no minimum."
+msgstr ""
+
+#. translators: %d: number of rows.
+#: includes/class-kqblite-settings.php:282
+#, php-format
+msgid "%d service row(s) were removed because the price was not a number."
+msgstr ""
+
+#: block/editor.js:24
+msgid "Calculator"
+msgstr ""
+
+#: block/editor.js:26
+msgid "Trade"
+msgstr ""
+
+#: block/editor.js:34
+msgid "Heading (optional)"
+msgstr ""
+
+#: block/block.json
+msgctxt "block title"
+msgid "Instant Quote Calculator"
+msgstr ""
+
+#: block/block.json
+msgctxt "block description"
+msgid "A ballpark price calculator for roofing and painting jobs."
+msgstr ""
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "quote"
+msgstr ""
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "estimate"
+msgstr ""
+
+#: block/block.json
+msgctxt "block keyword"
+msgid "contractor"
+msgstr ""
