@@ -87,33 +87,88 @@ class KQBLite_Settings {
 	}
 
 	/**
-	 * Saved settings merged over defaults.
+	 * Saved settings merged over defaults. The stored value is checked as it is read, because an import or another program can
+	 * write to the option without passing sanitize(): whatever cannot be read is left out, and nothing here can fail on it.
 	 *
 	 * @return array<string, mixed>
 	 */
 	public static function get() {
-		$defaults = self::defaults();
+		$settings = self::defaults();
 		$saved    = get_option( KQBLITE_OPTION, array() );
 		if ( ! is_array( $saved ) ) {
-			return $defaults;
+			return $settings;
 		}
-		$merged = array_merge( $defaults, array_intersect_key( $saved, $defaults ) );
-		$trades = array();
-		foreach ( $defaults['trades'] as $key => $template ) {
-			$mine  = isset( $saved['trades'][ $key ] ) && is_array( $saved['trades'][ $key ] ) ? $saved['trades'][ $key ] : array();
-			$trade = array_merge( $template, $mine );
-			if ( empty( $trade['services'] ) || ! is_array( $trade['services'] ) ) {
-				$trade['services'] = $template['services'];
-				$trade['live']     = 0;
+		foreach ( array( 'currency', 'phone', 'disclaimer' ) as $key ) {
+			if ( isset( $saved[ $key ] ) && is_scalar( $saved[ $key ] ) ) {
+				$settings[ $key ] = (string) $saved[ $key ];
 			}
-			$trades[ $key ] = $trade;
 		}
-		$merged['trades'] = $trades;
-		return $merged;
+		$settings['decimal'] = isset( $saved['decimal'] ) && ',' === $saved['decimal'] ? ',' : '.';
+
+		$trades = isset( $saved['trades'] ) && is_array( $saved['trades'] ) ? $saved['trades'] : array();
+		foreach ( $settings['trades'] as $key => $template ) {
+			if ( isset( $trades[ $key ] ) && is_array( $trades[ $key ] ) ) {
+				$settings['trades'][ $key ] = self::read_trade( $trades[ $key ], $template );
+			}
+		}
+		return $settings;
 	}
 
 	/**
-	 * Trim a text value to a maximum length.
+	 * One stored trade. With no readable row of the owner's own, the sample rows return and stay hidden from visitors.
+	 *
+	 * @param array<string, mixed> $stored   Stored trade.
+	 * @param array<string, mixed> $template Starter template of that trade.
+	 * @return array<string, mixed>
+	 */
+	private static function read_trade( array $stored, array $template ) {
+		$own = self::services( isset( $stored['services'] ) ? $stored['services'] : null, '.' );
+		return array(
+			'label'    => isset( $stored['label'] ) && is_string( $stored['label'] ) && '' !== $stored['label'] ? $stored['label'] : $template['label'],
+			'live'     => $own && ! empty( $stored['live'] ) ? 1 : 0,
+			// The sample fee belongs to the sample rows. Beside the owner's rows a fee that cannot be read means no minimum.
+			'min_fee'  => self::number( isset( $stored['min_fee'] ) ? $stored['min_fee'] : null, '.', 0, 1000000, $own ? 0 : $template['min_fee'] ),
+			'services' => $own ? $own : $template['services'],
+		);
+	}
+
+	/**
+	 * The usable service rows of a list: a row needs a name and a price that is a number.
+	 *
+	 * @param mixed  $rows    Submitted or stored rows.
+	 * @param string $decimal Decimal separator.
+	 * @param int    $dropped Raised by one for each named row whose price was not a number.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function services( $rows, $decimal, &$dropped = 0 ) {
+		$services = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			if ( ! is_array( $row ) || count( $services ) >= self::MAX_SERVICES ) {
+				continue;
+			}
+			$label = self::text( isset( $row['label'] ) ? $row['label'] : '', 80 );
+			if ( '' === $label ) {
+				continue;
+			}
+			$rate = KQBLite_Calculator::parse_number( isset( $row['rate'] ) ? $row['rate'] : null, $decimal );
+			if ( null === $rate ) {
+				++$dropped;
+				continue;
+			}
+			$max        = self::number( isset( $row['max'] ) ? $row['max'] : null, $decimal, 1, 1000000, 10000 );
+			$services[] = array(
+				'label' => $label,
+				'unit'  => self::text( isset( $row['unit'] ) ? $row['unit'] : '', 40 ),
+				'rate'  => round( min( 1000000, $rate ), 2 ),
+				'qty'   => self::number( isset( $row['qty'] ) ? $row['qty'] : null, $decimal, 0.01, $max, 1 ),
+				'max'   => $max,
+			);
+		}
+		return $services;
+	}
+
+	/**
+	 * Clean a text value and cut it at a maximum length. An "&" stays as typed; the page escapes every text when it prints it.
 	 *
 	 * @param mixed $value Raw value.
 	 * @param int   $max   Maximum characters.
@@ -123,7 +178,7 @@ class KQBLite_Settings {
 		if ( ! is_scalar( $value ) ) {
 			return '';
 		}
-		return wp_html_excerpt( sanitize_text_field( (string) $value ), $max );
+		return trim( mb_substr( sanitize_text_field( (string) $value ), 0, $max ) );
 	}
 
 	/**
@@ -142,6 +197,39 @@ class KQBLite_Settings {
 			return $fallback;
 		}
 		return round( min( $max, max( $min, $n ) ), 2 );
+	}
+
+	/**
+	 * The minimum job fee as submitted. An emptied field means no minimum; anything else that is not a number keeps the earlier
+	 * fee and says so on the settings screen.
+	 *
+	 * @param array<string, mixed> $in       Submitted trade.
+	 * @param string               $decimal  Decimal separator.
+	 * @param float                $old      Earlier fee.
+	 * @param array<string, mixed> $template Starter template, for the trade's name.
+	 * @param string               $key      Trade slug.
+	 * @return float
+	 */
+	private static function min_fee( array $in, $decimal, $old, array $template, $key ) {
+		if ( ! isset( $in['min_fee'] ) ) {
+			return $old;
+		}
+		if ( is_string( $in['min_fee'] ) && '' === trim( $in['min_fee'] ) ) {
+			return 0;
+		}
+		$fee = self::number( $in['min_fee'], $decimal, 0, 1000000, -1 );
+		if ( $fee >= 0 ) {
+			return $fee;
+		}
+		if ( function_exists( 'add_settings_error' ) ) {
+			add_settings_error(
+				KQBLITE_OPTION,
+				'kqblite_fee_' . $key,
+				/* translators: %s: trade name. */
+				esc_html( sprintf( __( '%s: the minimum job fee was not a number, so the earlier fee was kept. Enter a number, for example 450, or 0 for no minimum.', 'kelvarion-contractor-quote-block-lite' ), $template['label'] ) )
+			);
+		}
+		return $old;
 	}
 
 	/**
@@ -175,36 +263,13 @@ class KQBLite_Settings {
 				$out['trades'][ $key ] = $old;
 				continue;
 			}
-			$services = array();
-			$rows     = isset( $in['services'] ) && is_array( $in['services'] ) ? $in['services'] : array();
-			foreach ( $rows as $row ) {
-				if ( ! is_array( $row ) || count( $services ) >= self::MAX_SERVICES ) {
-					continue;
-				}
-				$label = self::text( isset( $row['label'] ) ? $row['label'] : '', 80 );
-				if ( '' === $label ) {
-					continue;
-				}
-				$rate = KQBLite_Calculator::parse_number( isset( $row['rate'] ) ? $row['rate'] : null, $decimal );
-				if ( null === $rate ) {
-					++$dropped;
-					continue;
-				}
-				$max        = self::number( isset( $row['max'] ) ? $row['max'] : null, $decimal, 1, 1000000, 10000 );
-				$services[] = array(
-					'label' => $label,
-					'unit'  => self::text( isset( $row['unit'] ) ? $row['unit'] : '', 40 ),
-					'rate'  => round( min( 1000000, $rate ), 2 ),
-					'qty'   => self::number( isset( $row['qty'] ) ? $row['qty'] : null, $decimal, 0.01, $max, 1 ),
-					'max'   => $max,
-				);
-			}
+			$services = self::services( isset( $in['services'] ) ? $in['services'] : null, $decimal, $dropped );
 
 			$out['trades'][ $key ] = array(
 				'label'    => $template['label'],
 				// With no usable row of the owner's own, the sample rows return and stay hidden.
 				'live'     => $services && ! empty( $in['live'] ) ? 1 : 0,
-				'min_fee'  => self::number( isset( $in['min_fee'] ) ? $in['min_fee'] : null, $decimal, 0, 1000000, $old['min_fee'] ),
+				'min_fee'  => self::min_fee( $in, $decimal, $old['min_fee'], $template, $key ),
 				'services' => $services ? $services : $template['services'],
 			);
 		}

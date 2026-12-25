@@ -54,6 +54,7 @@ class KQBLite_Renderer {
 			KQBLITE_VERSION,
 			true
 		);
+		wp_set_script_translations( 'kqblite-quote-editor', 'kelvarion-contractor-quote-block-lite' );
 
 		add_shortcode( 'kelvarion_quote', array( __CLASS__, 'shortcode' ) );
 		register_block_type( dirname( KQBLITE_FILE ) . '/block', array( 'render_callback' => array( __CLASS__, 'block' ) ) );
@@ -126,6 +127,34 @@ class KQBLite_Renderer {
 	}
 
 	/**
+	 * Write square brackets as character references in the finished HTML, so a later do_shortcode() pass over the page cannot run a
+	 * shortcode that a title, note or price text happens to contain. Browsers, and data attributes read by the scripts, see the same text.
+	 * The form with the zero matters: WordPress turns "&#91;" back into a bracket at the end of its own pass, so a second pass would run it.
+	 *
+	 * @param string $html Finished markup.
+	 * @return string
+	 */
+	private static function protect( $html ) {
+		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $html );
+	}
+
+	/**
+	 * A trade this plugin does not have: nothing for visitors, a note for people who can edit the page.
+	 *
+	 * @param string $asked The trade as written in the block or shortcode.
+	 * @return string
+	 */
+	private static function unknown_trade( $asked ) {
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			return '';
+		}
+		wp_enqueue_style( 'kqblite-quote' );
+		/* translators: %s: the trade as written in the shortcode. */
+		$note = sprintf( __( 'Visitors see nothing here: there is no trade called “%s”. Use roofing or painting.', 'kelvarion-contractor-quote-block-lite' ), $asked );
+		return self::protect( '<div class="kqblite"><p class="kqblite__admin-note">' . esc_html( $note ) . '</p></div>' );
+	}
+
+	/**
 	 * Render one calculator. Visitors see nothing until the owner has switched the trade on.
 	 *
 	 * @param mixed $trade_key Trade slug.
@@ -134,9 +163,10 @@ class KQBLite_Renderer {
 	 */
 	public static function render( $trade_key, $title ) {
 		$settings  = KQBLite_Settings::get();
-		$trade_key = is_string( $trade_key ) ? sanitize_key( $trade_key ) : '';
+		$asked     = is_string( $trade_key ) ? trim( $trade_key ) : '';
+		$trade_key = '' === $asked ? 'roofing' : sanitize_key( $asked );
 		if ( ! isset( $settings['trades'][ $trade_key ] ) ) {
-			$trade_key = 'roofing';
+			return self::unknown_trade( $asked );
 		}
 		$trade = $settings['trades'][ $trade_key ];
 		if ( ! $trade['live'] && ! current_user_can( 'edit_posts' ) ) {
@@ -215,6 +245,6 @@ class KQBLite_Renderer {
 		</div>
 		<?php
 		// Newlines are removed so no later content filter can inject paragraphs into the form.
-		return trim( preg_replace( '/\s*\n\s*/', ' ', ob_get_clean() ) );
+		return self::protect( trim( preg_replace( '/\s*\n\s*/', ' ', ob_get_clean() ) ) );
 	}
 }

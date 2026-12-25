@@ -24,6 +24,7 @@ class KQBLite_Admin {
 	public static function register_hooks() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'styles' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( KQBLITE_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -56,6 +57,19 @@ class KQBLite_Admin {
 				'sanitize_callback' => array( 'KQBLite_Settings', 'sanitize' ),
 			)
 		);
+	}
+
+	/**
+	 * Stylesheet for the settings screen, loaded on that screen only.
+	 *
+	 * @param string $hook Current admin page hook.
+	 * @return void
+	 */
+	public static function styles( $hook ) {
+		if ( 'settings_page_' . self::PAGE !== $hook ) {
+			return;
+		}
+		wp_enqueue_style( 'kqblite-admin', plugins_url( 'assets/css/admin.css', KQBLITE_FILE ), array(), KQBLITE_VERSION );
 	}
 
 	/**
@@ -119,7 +133,6 @@ class KQBLite_Admin {
 				<code>[kelvarion_quote trade="roofing"]</code>
 				<code>[kelvarion_quote trade="painting"]</code>
 			</p>
-			<style>.wrap input.kqblite-num{width:7.5em}</style>
 			<form method="post" action="options.php">
 				<?php settings_fields( self::PAGE ); ?>
 				<table class="form-table" role="presentation">
@@ -155,7 +168,7 @@ class KQBLite_Admin {
 							<input type="text" class="small-text" name="<?php echo esc_attr( $base ); ?>[min_fee]" value="<?php echo esc_attr( $number( $trade['min_fee'] ) ); ?>">
 						</label>
 					</p>
-					<div style="overflow-x:auto;max-width:960px;">
+					<div class="kqblite-table">
 						<table class="widefat striped">
 							<thead>
 								<tr>
