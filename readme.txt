@@ -4,7 +4,7 @@ Tags: quote calculator, estimate, roofing, painting, contractor
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ Quantity × price per unit, raised to your minimum job fee if lower, then shown 
 
 = Pro plugin =
 
-A separate paid plugin from Kelvarion Works adds a quote request form that emails you, urgency pricing, four more trades, a quantity slider, a chosen accent color and an adjustable range. This free plugin is complete on its own and does not expire.
+A separate paid plugin from Kelvarion Works adds a quote request form that emails you, urgency pricing, four more trades, a quantity slider, a chosen accent color and an adjustable range. This free plugin is complete on its own and does not expire. About the paid plugin: https://kelvarionworks.com/plugins/
 
 == Installation ==
 
@@ -62,12 +62,31 @@ No. The plugin makes no external requests.
 
 Its settings are removed.
 
+= Can I translate it? =
+
+Yes. All text is translation-ready (text domain `kelvarion-contractor-quote-block-lite`, template in `languages/`). Translations are contributed at translate.wordpress.org and WordPress downloads them for your language automatically. The plugin ships no translation of its own.
+
 == Screenshots ==
 
 1. The roofing calculator on a phone.
 2. Prices and the "Show to visitors" switch under Settings.
 
 == Changelog ==
+
+= 1.0.4 =
+* Fixed: a service name, unit, disclaimer or currency text that ends in something like "R&R" or "T&G" is now kept as you typed it.
+* Fixed: an emptied minimum job fee now means no minimum. A fee that is not a number keeps the earlier fee, and the settings screen says so.
+* Fixed: stored settings that another program has damaged no longer break the page or the settings screen, and never show visitors the sample prices.
+* Fixed: text in square brackets also stays plain text when a theme processes shortcodes a second time.
+* Changed: a trade name the plugin does not know shows visitors nothing, and a note to people who can edit the page. Before, it showed the roofing calculator.
+* The readme now links to the page about the paid plugin.
+
+= 1.0.3 =
+* The settings screen now loads its styles from an enqueued stylesheet instead of printing them in the page.
+
+= 1.0.2 =
+* Fixed: titles, notes, prices or links that contain square brackets (for example "[gallery]") can no longer trigger a shortcode on the page.
+* Translation-ready: every text is wrapped for translation, the block editor text is now picked up by translation tools, and a translation template (languages/kelvarion-contractor-quote-block-lite.pot) is included.
 
 = 1.0.1 =
 * Up to 12 services per trade (was 6), the same as the paid plugin. There are no per-page or per-trade usage limits.
